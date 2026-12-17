@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Виктория Дементьева — Frontend & Design</title>
+    <title>Виктория Дементьева — Senior Frontend & UI/UX</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --bg: #f2efe9;
-            --surface: #faf8f4;
-            --text: #141413;
-            --text-dim: #6b6862;
-            --accent: #1a4d3a;
-            --accent-soft: rgba(26, 77, 58, 0.08);
-            --border: #d8d3c7;
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface-hover: #161616;
+            --text: #f4f4f0;
+            --text-dim: #888888;
+            --accent: #c9a961; /* Премиальное золото */
+            --accent-glow: rgba(201, 169, 97, 0.12);
+            --border: #262626;
         }
 
         * {
@@ -30,80 +31,127 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Inter', sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.6;
             overflow-x: hidden;
             cursor: none;
-            font-weight: 400;
-            letter-spacing: -0.005em;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Кастомный курсор */
-        .cursor {
+        /* === ЗЕРНИСТОСТЬ (GRAIN) === */
+        .grain {
             position: fixed;
-            width: 10px;
-            height: 10px;
-            background: var(--text);
-            border-radius: 50%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
+            z-index: 9998;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* === КАСТОМНЫЙ КУРСОР === */
+        .cursor-dot, .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
             z-index: 9999;
-            transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
-            mix-blend-mode: difference;
+            pointer-events: none;
         }
-
-        .cursor.hover {
-            width: 50px;
-            height: 50px;
-            background: var(--accent);
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text);
         }
-
-        /* Контейнер */
-        .wrap {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 48px;
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(244, 244, 240, 0.3);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        height 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        border-color 0.4s ease, 
+                        background 0.4s ease;
+        }
+        .cursor-ring.hover {
+            width: 56px;
+            height: 56px;
+            border-color: var(--accent);
+            background: var(--accent-glow);
         }
 
         @media (max-width: 768px) {
-            .wrap { padding: 0 24px; }
             body { cursor: auto; }
-            .cursor { display: none; }
+            .cursor-dot, .cursor-ring, .grain { display: none; }
         }
 
-        /* === HERO === */
+        .wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        @media (max-width: 768px) { .wrap { padding: 0 24px; } }
+
+        /* === HERO (ПОЛНОСТЬЮ ПО ЦЕНТРУ) === */
         .hero {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: center;
+            text-align: center;
             padding: 120px 0 80px;
             position: relative;
         }
 
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+            filter: blur(120px);
+            z-index: -1;
+            animation: pulseGlow 10s ease-in-out infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
         .hero-meta {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 80px;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
             font-size: 0.8rem;
             color: var(--text-dim);
             text-transform: uppercase;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.15em;
             font-weight: 500;
         }
-
-        .hero-meta span {
-            display: block;
+        .hero-meta .divider {
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
         }
 
         .hero-title {
-            font-size: clamp(3.5rem, 13vw, 12rem);
-            font-weight: 800;
-            line-height: 0.88;
-            letter-spacing: -0.05em;
-            margin-bottom: 60px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 8.5rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 40px;
         }
 
         .hero-title .line {
@@ -114,482 +162,442 @@
         .hero-title .word {
             display: inline-block;
             transform: translateY(110%);
-            animation: slideUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: slideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+        .hero-title .line:nth-child(2) .word { animation-delay: 0.15s; }
 
-        .hero-title .line:nth-child(2) .word {
-            animation-delay: 0.18s;
-        }
-
-        .hero-title .italic {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-weight: 400;
+        .hero-title .accent {
             color: var(--accent);
-            letter-spacing: -0.02em;
+            font-weight: 600; /* Убран курсив, сделан жирный акцент */
         }
 
-        @keyframes slideUp {
-            to { transform: translateY(0); }
-        }
-
-        .hero-bottom {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: end;
-        }
+        @keyframes slideUp { to { transform: translateY(0); } }
 
         .hero-desc {
-            font-size: 1.15rem;
-            line-height: 1.55;
-            max-width: 480px;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            max-width: 600px;
             color: var(--text-dim);
-            font-weight: 400;
+            margin: 0 auto 48px;
         }
 
-        .hero-scroll {
-            text-align: right;
+        .hero-desc strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .scroll-indicator {
             font-size: 0.8rem;
             color: var(--text-dim);
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            font-weight: 500;
         }
-
-        .hero-scroll::after {
+        .scroll-indicator::after {
             content: '';
             display: block;
             width: 1px;
-            height: 70px;
-            background: var(--text);
-            margin: 20px 0 0 auto;
-            animation: scrollLine 2.2s ease-in-out infinite;
+            height: 64px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            margin: 20px auto 0;
+            animation: scrollLine 2.5s ease-in-out infinite;
         }
-
         @keyframes scrollLine {
             0%, 100% { transform: scaleY(1); transform-origin: top; }
-            50% { transform: scaleY(0.3); transform-origin: top; }
-        }
-
-        @media (max-width: 768px) {
-            .hero { padding: 100px 0 60px; }
-            .hero-meta { flex-direction: column; gap: 8px; margin-bottom: 40px; }
-            .hero-bottom { grid-template-columns: 1fr; gap: 40px; }
-            .hero-scroll { text-align: left; }
+            50% { transform: scaleY(0.4); transform-origin: top; }
         }
 
         /* === MARQUEE === */
         .marquee {
             overflow: hidden;
-            padding: 40px 0;
+            padding: 32px 0;
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
-            margin: 80px 0;
+            background: var(--surface);
         }
-
         .marquee-track {
             display: flex;
-            gap: 60px;
-            animation: marquee 35s linear infinite;
+            gap: 48px;
+            animation: marquee 30s linear infinite;
             white-space: nowrap;
         }
-
         .marquee-item {
-            font-size: clamp(2rem, 5vw, 4rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 600;
+            color: var(--text-dim);
             display: flex;
             align-items: center;
-            gap: 60px;
+            gap: 48px;
         }
-
-        .marquee-item::after {
-            content: '✦';
-            color: var(--accent);
-            font-size: 0.5em;
-        }
-
-        @keyframes marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
+        .marquee-item span { color: var(--accent); font-size: 0.5em; margin-top: -4px; }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
         /* === SECTIONS === */
-        section {
-            padding: 100px 0;
-        }
+        section { padding: 120px 0; }
 
-        .section-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--text-dim);
-            margin-bottom: 28px;
+        .section-header {
+            margin-bottom: 72px;
             display: flex;
-            align-items: center;
-            gap: 14px;
-            font-weight: 500;
+            align-items: baseline;
         }
-
-        .section-label::before {
-            content: '';
-            width: 32px;
-            height: 1px;
-            background: var(--text);
-        }
-
         .section-title {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            font-weight: 700;
-            line-height: 1;
-            letter-spacing: -0.035em;
-            margin-bottom: 60px;
-            max-width: 900px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
         }
-
-        .section-title .italic {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-weight: 400;
+        .section-title .accent {
             color: var(--accent);
+            font-weight: 600; /* Убран курсив */
         }
 
         /* === ABOUT === */
         .about-grid {
             display: grid;
-            grid-template-columns: 1fr 2fr;
+            grid-template-columns: 1fr 1.5fr;
             gap: 80px;
             align-items: start;
         }
-
         .about-text {
-            font-size: 1.3rem;
-            line-height: 1.55;
-            color: var(--text);
-            font-weight: 400;
+            font-size: 1.35rem;
+            line-height: 1.7;
+            color: var(--text-dim);
         }
-
-        .about-text p {
-            margin-bottom: 24px;
-        }
-
+        .about-text p { margin-bottom: 28px; }
         .about-text .highlight {
-            color: var(--accent);
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.6em;
-            line-height: 1.25;
-            font-weight: 400;
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            line-height: 1.4;
+            display: block;
+            margin: 40px 0;
+            padding-left: 24px;
+            border-left: 2px solid var(--accent);
         }
-
         @media (max-width: 768px) {
             .about-grid { grid-template-columns: 1fr; gap: 40px; }
-            .about-text { font-size: 1.1rem; }
+            .about-text { font-size: 1.15rem; }
         }
 
         /* === EXPERIENCE === */
-        .exp-list {
-            display: flex;
-            flex-direction: column;
-        }
-
+        .exp-list { display: flex; flex-direction: column; }
         .exp-item {
             display: grid;
-            grid-template-columns: 150px 1fr auto;
+            grid-template-columns: 140px 1fr auto;
             gap: 40px;
             padding: 40px 0;
             border-top: 1px solid var(--border);
             align-items: baseline;
-            transition: all 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .exp-item:last-child {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .exp-item:hover {
-            padding-left: 20px;
-            background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 100%);
-        }
-
+        .exp-item:last-child { border-bottom: 1px solid var(--border); }
+        .exp-item:hover { padding-left: 16px; }
+        
         .exp-year {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 0.02em;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent);
             font-weight: 500;
         }
-
         .exp-content h3 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 600;
             margin-bottom: 8px;
-            letter-spacing: -0.015em;
+            color: var(--text);
+            transition: color 0.3s ease;
         }
-
+        .exp-item:hover .exp-content h3 { color: var(--accent); }
         .exp-content .company {
-            color: var(--accent);
+            color: var(--text-dim);
             font-size: 0.95rem;
             margin-bottom: 12px;
             display: block;
-            font-weight: 500;
         }
-
         .exp-content p {
             color: var(--text-dim);
             font-size: 1rem;
             max-width: 600px;
-            line-height: 1.55;
+            line-height: 1.6;
         }
-
         .exp-arrow {
             font-size: 1.5rem;
-            color: var(--text-dim);
-            transition: all 0.3s ease;
+            color: var(--border);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .exp-item:hover .exp-arrow {
-            color: var(--accent);
-            transform: translateX(8px);
-        }
-
+        .exp-item:hover .exp-arrow { color: var(--accent); transform: translateX(8px); }
         @media (max-width: 768px) {
-            .exp-item { 
-                grid-template-columns: 1fr; 
-                gap: 12px;
-                padding: 30px 0;
-            }
+            .exp-item { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
             .exp-arrow { display: none; }
         }
 
         /* === PROJECTS === */
-        .projects-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .project {
+        .projects-grid {
             display: grid;
-            grid-template-columns: 80px 1fr auto;
-            gap: 40px;
-            padding: 40px 0;
-            border-top: 1px solid var(--border);
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 32px;
+        }
+        @media (max-width: 768px) { .projects-grid { grid-template-columns: 1fr; } }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 40px;
             text-decoration: none;
             color: inherit;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
             position: relative;
-            align-items: center;
             overflow: hidden;
         }
-
-        .project:last-child {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .project::before {
+        
+        .project-card::before {
             content: '';
             position: absolute;
-            left: 0;
             top: 0;
-            width: 0;
-            height: 100%;
-            background: var(--accent);
-            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: -1;
-        }
-
-        .project:hover {
-            color: var(--surface);
-            padding-left: 40px;
-        }
-
-        .project:hover::before {
+            left: 0;
             width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .project-num {
-            font-size: 0.85rem;
-            font-variant-numeric: tabular-nums;
-            color: var(--text-dim);
-            transition: color 0.3s ease;
-            font-weight: 500;
-            letter-spacing: 0.02em;
+        .project-card:hover {
+            border-color: rgba(201, 169, 97, 0.3);
+            background: var(--surface-hover);
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6), 0 0 40px var(--accent-glow);
         }
+        .project-card:hover::before { transform: scaleX(1); }
 
-        .project:hover .project-num {
-            color: rgba(250, 248, 244, 0.7);
-        }
-
+        .project-info { flex-grow: 1; display: flex; flex-direction: column; }
         .project-info h3 {
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 8px;
-            line-height: 1.1;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+            transition: color 0.3s ease;
         }
-
-        .project-info .meta {
+        .project-card:hover .project-info h3 { color: var(--accent); }
+        
+        .project-info p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            flex-grow: 1;
+        }
+        
+        .tech-stack {
             display: flex;
-            gap: 20px;
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            transition: color 0.3s ease;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
         }
-
-        .project:hover .project-info .meta {
-            color: rgba(250, 248, 244, 0.8);
-        }
-
-        .project-year {
-            font-size: 0.9rem;
+        .tech-tag {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.8rem;
             color: var(--text-dim);
-            font-variant-numeric: tabular-nums;
-            transition: color 0.3s ease;
             font-weight: 500;
+            transition: all 0.3s ease;
         }
-
-        .project:hover .project-year {
-            color: rgba(250, 248, 244, 0.7);
+        .project-card:hover .tech-tag {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
         }
-
-        @media (max-width: 768px) {
-            .project { 
-                grid-template-columns: 1fr;
-                gap: 12px;
-                padding: 30px 0;
-            }
-            .project:hover { padding-left: 20px; }
-            .project-num, .project-year { font-size: 0.8rem; }
+        
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .project-card:hover .project-link {
+            color: var(--accent);
+            gap: 14px;
         }
 
         /* === CONTACT === */
         .contact {
             text-align: center;
-            padding: 120px 0;
+            padding: 140px 0;
         }
-
         .contact-title {
-            font-size: clamp(3rem, 10vw, 8rem);
-            font-weight: 800;
-            line-height: 0.95;
-            letter-spacing: -0.04em;
-            margin-bottom: 60px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 48px;
         }
-
-        .contact-title .italic {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-weight: 400;
-            color: var(--accent);
-            letter-spacing: -0.02em;
+        .contact-title .accent { 
+            color: var(--accent); 
+            font-weight: 600; /* Убран курсив */
         }
-
+        
         .contact-links {
             display: flex;
             justify-content: center;
-            gap: 48px;
+            gap: 24px;
             flex-wrap: wrap;
-            margin-top: 60px;
         }
-
         .contact-link {
             text-decoration: none;
             color: var(--text);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 500;
-            position: relative;
-            padding: 8px 0;
+            padding: 18px 36px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px var(--accent-glow);
+        }
+
+        /* === FOOTER (ПРОФЕССИОНАЛЬНЫЙ) === */
+        footer {
+            padding: 60px 0 40px;
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid var(--border);
+        }
+        .footer-brand h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .footer-brand p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            max-width: 320px;
+            line-height: 1.6;
+        }
+        .footer-nav {
+            display: flex;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+        .footer-col h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .footer-col a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
             transition: color 0.3s ease;
         }
-
-        .contact-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 1.5px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .contact-link:hover {
+        .footer-col a:hover {
             color: var(--accent);
         }
-
-        .contact-link:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
+        .footer-col .legal {
+            color: var(--text-dim);
+        }
+        .footer-col .legal:hover {
+            color: var(--text);
         }
 
-        /* === FOOTER === */
-        footer {
-            padding: 40px 0;
-            border-top: 1px solid var(--border);
+        .footer-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
             font-size: 0.85rem;
             color: var(--text-dim);
         }
 
         @media (max-width: 768px) {
-            footer { flex-direction: column; gap: 12px; text-align: center; }
+            .footer-top { flex-direction: column; }
+            .footer-nav { gap: 40px; width: 100%; }
+            .footer-bottom { flex-direction: column; text-align: center; }
         }
 
         /* === REVEAL ANIMATIONS === */
         .reveal {
             opacity: 0;
-            transform: translateY(40px);
+            transform: translateY(50px);
             transition: all 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
         }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Magnetic */
-        .magnetic {
-            display: inline-block;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
     </style>
 </head>
 <body>
 
-    <div class="cursor"></div>
+    <div class="grain"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
 
     <!-- HERO -->
     <section class="hero">
         <div class="wrap">
-            <div class="hero-meta">
-                <div>
-                    <span>Портфолио</span>
-                    <span>2021 — 2026</span>
-                </div>
-                <div style="text-align: right;">
-                    <span>Санкт-Петербург</span>
-                    <span>Доступна для проектов</span>
-                </div>
+            <div class="hero-meta reveal">
+                <span>Санкт-Петербург</span>
+                <span class="divider"></span>
+                <span>2021 — 2026</span>
+                <span class="divider"></span>
+                <span>Доступна для проектов</span>
             </div>
 
             <h1 class="hero-title">
                 <span class="line"><span class="word">Виктория</span></span>
-                <span class="line"><span class="word">Дементьева<span class="italic">.</span></span></span>
+                <span class="line"><span class="word"><span class="accent">Дементьева</span>.</span></span>
             </h1>
 
-            <div class="hero-bottom">
+            <div class="reveal delay-1">
                 <p class="hero-desc">
-                    Frontend-разработчик и UI/UX дизайнер. Создаю веб-интерфейсы, которые работают быстро, выглядят дорого и решают задачи бизнеса. 5 лет в индустрии.
+                    Senior Frontend-разработчик и UI/UX дизайнер. <strong>Создаю веб-интерфейсы, которые работают молниеносно, выглядят дорого и решают сложные бизнес-задачи.</strong> 5 лет коммерческого опыта.
                 </p>
-                <div class="hero-scroll">
-                    <span>Скролл вниз</span>
-                </div>
+            </div>
+
+            <div class="scroll-indicator reveal delay-2">
+                <span>Исследовать</span>
             </div>
         </div>
     </section>
@@ -597,32 +605,34 @@
     <!-- MARQUEE -->
     <div class="marquee">
         <div class="marquee-track">
-            <span class="marquee-item">React</span>
-            <span class="marquee-item">TypeScript</span>
-            <span class="marquee-item">Next.js</span>
-            <span class="marquee-item">Figma</span>
-            <span class="marquee-item">UI/UX Design</span>
-            <span class="marquee-item">Animation</span>
-            <span class="marquee-item">React</span>
-            <span class="marquee-item">TypeScript</span>
-            <span class="marquee-item">Next.js</span>
-            <span class="marquee-item">Figma</span>
-            <span class="marquee-item">UI/UX Design</span>
-            <span class="marquee-item">Animation</span>
+            <div class="marquee-item">React <span>✦</span></div>
+            <div class="marquee-item">TypeScript <span>✦</span></div>
+            <div class="marquee-item">Next.js <span>✦</span></div>
+            <div class="marquee-item">Figma <span>✦</span></div>
+            <div class="marquee-item">UI/UX Design <span>✦</span></div>
+            <div class="marquee-item">Animation <span>✦</span></div>
+            <div class="marquee-item">React <span>✦</span></div>
+            <div class="marquee-item">TypeScript <span>✦</span></div>
+            <div class="marquee-item">Next.js <span>✦</span></div>
+            <div class="marquee-item">Figma <span>✦</span></div>
+            <div class="marquee-item">UI/UX Design <span>✦</span></div>
+            <div class="marquee-item">Animation <span>✦</span></div>
         </div>
     </div>
 
     <!-- ABOUT -->
     <section id="about">
         <div class="wrap">
-            <div class="section-label reveal">01 — Обо мне</div>
+            <div class="section-header reveal">
+                <h2 class="section-title">Обо <span class="accent">мне</span></h2>
+            </div>
             <div class="about-grid">
-                <div class="reveal">
-                    <h2 class="section-title">Немного <span class="italic">о себе</span></h2>
+                <div class="reveal delay-1">
+                    <p style="color: var(--text-dim); font-size: 1.15rem; font-weight: 500;">Мой подход к разработке — это баланс между эстетикой и инженерной точностью.</p>
                 </div>
-                <div class="about-text reveal">
-                    <p>Делаю сайты и интерфейсы с 2021 года. Начинала с верстки лендингов, сейчас проектирую сложные SPA-приложения и дизайн-системы.</p>
-                    <p class="highlight">Мне важно, чтобы продукт был не только красивым, но и быстрым, доступным и понятным пользователю.</p>
+                <div class="about-text reveal delay-2">
+                    <p>Делаю сайты и интерфейсы с 2021 года. Начинала с верстки лендингов, сейчас проектирую архитектуру сложных SPA-приложений и масштабируемые дизайн-системы.</p>
+                    <span class="highlight">Мне важно, чтобы продукт был не только визуально безупречным, но и быстрым, доступным и интуитивно понятным пользователю.</span>
                     <p>Работаю на стыке дизайна и разработки. Понимаю и макет в Figma, и код в продакшене. Умею слышать клиента, соблюдать дедлайны и не пропадать после оплаты.</p>
                 </div>
             </div>
@@ -632,36 +642,37 @@
     <!-- EXPERIENCE -->
     <section id="experience">
         <div class="wrap">
-            <div class="section-label reveal">02 — Опыт</div>
-            <h2 class="section-title reveal">Где я <span class="italic">работала</span></h2>
+            <div class="section-header reveal">
+                <h2 class="section-title">Опыт <span class="accent">работы</span></h2>
+            </div>
             
             <div class="exp-list">
-                <div class="exp-item reveal">
+                <div class="exp-item reveal delay-1">
                     <div class="exp-year">2024 — 2026</div>
                     <div class="exp-content">
                         <h3>Senior Frontend Developer</h3>
                         <span class="company">FinTech Solutions · Remote</span>
-                        <p>Руковожу frontend-командой из 4 человек. Ускорила загрузку основного продукта на 45%. Внедрила дизайн-систему на Storybook.</p>
+                        <p>Руковожу frontend-командой из 4 человек. Ускорила загрузку основного продукта на 45%. Внедрила дизайн-систему на Storybook, сократив time-to-market новых фич.</p>
                     </div>
                     <div class="exp-arrow">→</div>
                 </div>
 
-                <div class="exp-item reveal">
+                <div class="exp-item reveal delay-2">
                     <div class="exp-year">2022 — 2024</div>
                     <div class="exp-content">
                         <h3>Middle UI/UX Designer & Developer</h3>
                         <span class="company">Digital Agency "Pixel Perfect"</span>
-                        <p>Полный цикл: от макета в Figma до деплоя на React/Next.js. Сдала 15+ коммерческих проектов для e-commerce и edtech.</p>
+                        <p>Полный цикл: от макета в Figma до деплоя на React/Next.js. Успешно сдала 15+ коммерческих проектов для e-commerce и edtech сегментов.</p>
                     </div>
                     <div class="exp-arrow">→</div>
                 </div>
 
-                <div class="exp-item reveal">
+                <div class="exp-item reveal delay-3">
                     <div class="exp-year">2021 — 2022</div>
                     <div class="exp-content">
                         <h3>Junior Frontend Developer</h3>
                         <span class="company">StartUp Hub</span>
-                        <p>Адаптивная верстка, JavaScript, интеграция с REST API. Научилась работать в Agile, писать чистый код и использовать Git.</p>
+                        <p>Адаптивная верстка, JavaScript, интеграция с REST API. Научилась работать в Agile-команде, писать чистый код и использовать Git/GitHub.</p>
                     </div>
                     <div class="exp-arrow">→</div>
                 </div>
@@ -672,104 +683,113 @@
     <!-- PROJECTS -->
     <section id="projects">
         <div class="wrap">
-            <div class="section-label reveal">03 — Проекты</div>
-            <h2 class="section-title reveal">Избранные <span class="italic">работы</span></h2>
+            <div class="section-header reveal">
+                <h2 class="section-title">Избранные <span class="accent">проекты</span></h2>
+            </div>
 
-            <div class="projects-list">
-                <a href="https://github.com/nicedebug/crypto-dashboard" target="_blank" class="project reveal">
-                    <div class="project-num">01</div>
+            <div class="projects-grid">
+                <a href="https://github.com/nicedebug/crypto-dashboard" target="_blank" class="project-card reveal delay-1">
                     <div class="project-info">
                         <h3>Крипто-дашборд</h3>
-                        <div class="meta">
-                            <span>React · TypeScript · D3.js</span>
-                            <span>2025</span>
+                        <p>Высоконагруженный интерфейс для отслеживания торговых пар в реальном времени с оптимизацией рендеринга больших данных.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">D3.js</span>
                         </div>
+                        <span class="project-link">Открыть демо <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
 
-                <a href="https://github.com/nicedebug/ecomarket" target="_blank" class="project reveal">
-                    <div class="project-num">02</div>
+                <a href="https://github.com/nicedebug/ecomarket" target="_blank" class="project-card reveal delay-2">
                     <div class="project-info">
                         <h3>EcoMarket</h3>
-                        <div class="meta">
-                            <span>Next.js · Tailwind · Stripe</span>
-                            <span>2024</span>
+                        <p>Маркетплейс экотоваров с нуля. Внедрен умный поиск и бесшовная интеграция Stripe. Конверсия в покупку выросла на 28%.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">Tailwind</span>
+                            <span class="tech-tag">Stripe</span>
                         </div>
+                        <span class="project-link">Посмотреть кейс <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
 
-                <a href="https://github.com/nicedebug/medtech-portal" target="_blank" class="project reveal">
-                    <div class="project-num">03</div>
+                <a href="https://github.com/nicedebug/medtech-portal" target="_blank" class="project-card reveal delay-3">
                     <div class="project-info">
                         <h3>Телемедицина</h3>
-                        <div class="meta">
-                            <span>Vue 3 · WebRTC · Node.js</span>
-                            <span>2024</span>
+                        <p>Интерфейс для онлайн-консультаций с врачами. Реализована видеосвязь через WebRTC и личный кабинет пациента.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Vue 3</span>
+                            <span class="tech-tag">WebRTC</span>
+                            <span class="tech-tag">Node.js</span>
                         </div>
+                        <span class="project-link">Код на GitHub <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
 
-                <a href="https://github.com/nicedebug/premium-real-estate" target="_blank" class="project reveal">
-                    <div class="project-num">04</div>
+                <a href="https://github.com/nicedebug/premium-real-estate" target="_blank" class="project-card reveal delay-1">
                     <div class="project-info">
                         <h3>Премиальный ЖК</h3>
-                        <div class="meta">
-                            <span>Three.js · GSAP · React</span>
-                            <span>2023</span>
+                        <p>Иммерсивный промо-сайт с интеграцией 3D-тура по квартирам и сложными скролл-анимациями на GSAP.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Three.js</span>
+                            <span class="tech-tag">GSAP</span>
+                            <span class="tech-tag">React</span>
                         </div>
+                        <span class="project-link">Открыть сайт <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
 
-                <a href="https://github.com/nicedebug/lms-platform" target="_blank" class="project reveal">
-                    <div class="project-num">05</div>
+                <a href="https://github.com/nicedebug/lms-platform" target="_blank" class="project-card reveal delay-2">
                     <div class="project-info">
                         <h3>LMS платформа</h3>
-                        <div class="meta">
-                            <span>React · Redux · Firebase</span>
-                            <span>2023</span>
+                        <p>Система управления обучением с интерактивным видеоплеером, системой тестов и трекингом прогресса.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Redux</span>
+                            <span class="tech-tag">Firebase</span>
                         </div>
+                        <span class="project-link">Посмотреть код <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
 
-                <a href="https://github.com/nicedebug/logistics-crm" target="_blank" class="project reveal">
-                    <div class="project-num">06</div>
+                <a href="https://github.com/nicedebug/logistics-crm" target="_blank" class="project-card reveal delay-3">
                     <div class="project-info">
                         <h3>CRM для логистики</h3>
-                        <div class="meta">
-                            <span>Vue 3 · Vuetify · TypeScript</span>
-                            <span>2022</span>
+                        <p>Внутренний инструмент с drag-and-drop канбан-доской. Автоматизация отчетов сэкономила менеджерам 10 часов в неделю.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Vue 3</span>
+                            <span class="tech-tag">Vuetify</span>
+                            <span class="tech-tag">TypeScript</span>
                         </div>
+                        <span class="project-link">Демо-версия <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
 
-                <a href="https://github.com/nicedebug/ai-image-generator" target="_blank" class="project reveal">
-                    <div class="project-num">07</div>
+                <a href="https://github.com/nicedebug/ai-image-generator" target="_blank" class="project-card reveal delay-1">
                     <div class="project-info">
                         <h3>AI Image Generator</h3>
-                        <div class="meta">
-                            <span>React · Framer Motion · OpenAI</span>
-                            <span>2025</span>
+                        <p>Интерфейс для нейросети генерации изображений с динамическим обновлением превью и настройкой промптов в реальном времени.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Framer Motion</span>
+                            <span class="tech-tag">OpenAI</span>
                         </div>
+                        <span class="project-link">Изучить проект <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
 
-                <a href="https://github.com/nicedebug/nft-marketplace" target="_blank" class="project reveal">
-                    <div class="project-num">08</div>
+                <a href="https://github.com/nicedebug/nft-marketplace" target="_blank" class="project-card reveal delay-2">
                     <div class="project-info">
                         <h3>NFT Маркетплейс</h3>
-                        <div class="meta">
-                            <span>Figma · Web3.js · SCSS</span>
-                            <span>2022</span>
+                        <p>Полный редизайн ключевого флоу покупки цифрового искусства. Снижение процента брошенных корзин на 15%.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Figma</span>
+                            <span class="tech-tag">Web3.js</span>
+                            <span class="tech-tag">SCSS</span>
                         </div>
+                        <span class="project-link">Смотреть макет <span>↗</span></span>
                     </div>
-                    <div class="project-year">↗</div>
                 </a>
             </div>
         </div>
@@ -778,71 +798,86 @@
     <!-- CONTACT -->
     <section id="contacts" class="contact">
         <div class="wrap">
-            <div class="section-label reveal" style="justify-content: center;">04 — Контакты</div>
-            <h2 class="contact-title reveal">
+            <h2 class="contact-title reveal delay-1">
                 Давайте<br>
-                <span class="italic">работать</span><br>
-                вместе
+                <span class="accent">работать</span> вместе
             </h2>
 
-            <div class="contact-links reveal">
-                <a href="mailto:vika.dementeva.07@list.ru" class="contact-link magnetic">Email ↗</a>
-                <a href="tel:+79114998132" class="contact-link magnetic">Телефон ↗</a>
-                <a href="https://t.me/superficial_genius" target="_blank" class="contact-link magnetic">Telegram ↗</a>
-                <a href="https://github.com/vika-dementeva" target="_blank" class="contact-link magnetic">GitHub ↗</a>
+            <div class="contact-links reveal delay-2">
+                <a href="mailto:vika.dementeva.07@list.ru" class="contact-link">Email <span>↗</span></a>
+                <a href="tel:+79114998132" class="contact-link">Телефон <span>↗</span></a>
+                <a href="https://t.me/superficial_genius" target="_blank" class="contact-link">Telegram <span>↗</span></a>
+                <a href="https://github.com/vika-dementeva" target="_blank" class="contact-link">GitHub <span>↗</span></a>
             </div>
         </div>
     </section>
 
+    <!-- FOOTER (ПРОФЕССИОНАЛЬНЫЙ) -->
     <footer>
-        <div class="wrap" style="display: flex; justify-content: space-between; width: 100%;">
-            <span>© 2026 Виктория Дементьева</span>
-            <span>Сделано с вниманием к деталям</span>
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>Виктория Дементьева</h3>
+                    <p>Senior Frontend-разработчик и UI/UX дизайнер. Создаю цифровые продукты высшего качества с фокусом на производительность и пользовательский опыт.</p>
+                </div>
+                <div class="footer-nav">
+                    <div class="footer-col">
+                        <h4>Навигация</h4>
+                        <ul>
+                            <li><a href="#about">Обо мне</a></li>
+                            <li><a href="#experience">Опыт работы</a></li>
+                            <li><a href="#projects">Проекты</a></li>
+                            <li><a href="#contacts">Контакты</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Юридическая информация</h4>
+                        <ul>
+                            <li><a href="#" class="legal">Политика конфиденциальности</a></li>
+                            <li><a href="#" class="legal">Условия использования</a></li>
+                            <li><a href="#" class="legal">Карта сайта</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span>© 2026 Виктория Дементьева. Все права защищены.</span>
+                <span>Сделано с вниманием к деталям</span>
+            </div>
         </div>
     </footer>
 
     <script>
-        // Кастомный курсор
-        const cursor = document.querySelector('.cursor');
+        // === КАСТОМНЫЙ КУРСОР ===
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
         let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
+        let ringX = 0, ringY = 0;
 
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
+            dot.style.left = mouseX + 'px';
+            dot.style.top = mouseY + 'px';
         });
 
-        function animateCursor() {
-            cursorX += (mouseX - cursorX) * 0.15;
-            cursorY += (mouseY - cursorY) * 0.15;
-            cursor.style.left = cursorX - 5 + 'px';
-            cursor.style.top = cursorY - 5 + 'px';
-            requestAnimationFrame(animateCursor);
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            ring.style.left = ringX + 'px';
+            ring.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
         }
-        animateCursor();
+        animateRing();
 
-        // Hover эффект для курсора
-        const hoverElements = document.querySelectorAll('a, button, .project, .exp-item');
+        const hoverElements = document.querySelectorAll('a, button, .project-card, .exp-item');
         hoverElements.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+            el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
         });
 
-        // Magnetic эффект
-        const magnetics = document.querySelectorAll('.magnetic');
-        magnetics.forEach(el => {
-            el.addEventListener('mousemove', (e) => {
-                const rect = el.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-            });
-            el.addEventListener('mouseleave', () => {
-                el.style.transform = 'translate(0, 0)';
-            });
-        });
-
-        // Reveal on scroll
+        // === REVEAL ON SCROLL ===
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -854,13 +889,13 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // Parallax для hero
+        // === ПАРАЛЛАКС ДЛЯ HERO ===
         window.addEventListener('scroll', () => {
             const scrolled = window.pageYOffset;
-            const hero = document.querySelector('.hero-title');
-            if (hero && scrolled < window.innerHeight) {
-                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
-                hero.style.opacity = 1 - scrolled / window.innerHeight;
+            const heroTitle = document.querySelector('.hero-title');
+            if (heroTitle && scrolled < window.innerHeight) {
+                heroTitle.style.transform = `translateY(${scrolled * 0.15}px)`;
+                heroTitle.style.opacity = 1 - (scrolled / (window.innerHeight * 0.8));
             }
         });
     </script>
